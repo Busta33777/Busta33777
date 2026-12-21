@@ -1,1 +1,20 @@
-{"skill": "b2231ac8.e59e2c1a", "harness": "1.1", "name": "Pressed Stems", "prompt": "An aesthetic widget just for decoration: pressed green stems on a plain card. Not tracking anything, not counting down to anything, straight design for the Home Screen.", "look": {"level": 3, "style": "Pressed stem", "idea": "A quiet botanical sheet, nothing to read", "hero": "thin ink stems with two-tone leaves", "archetype": "picture", "palette": "white card, ink stem, one leaf green; near-black card with a lighter green in dark mode", "type": "no words"}, "hosts": [], "location": false, "settings": [], "connector": null, "updates": []}
+{
+ "skill": "b2231ac8.f395bfa8",
+ "harness": "1.1",
+ "name": "Pressed Stems",
+ "prompt": "An aesthetic widget just for decoration: pressed green stems on a plain card. Not tracking anything, not counting down to anything, straight design for the Home Screen. Change: make it Liquid Glass for iOS 27, and change from light mode to dark mode when the device changes.",
+ "look": {
+  "level": 3,
+  "style": "Pressed stem",
+  "idea": "A quiet botanical sheet, nothing to read",
+  "hero": "thin ink stems with two-tone leaves",
+  "archetype": "picture",
+  "palette": "translucent green leaves in a slab of clear glass; pale mint in light mode, deep green-blue in dark mode",
+  "type": "no words"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": []
+}

@@ -1,24 +1,37 @@
-// Arc tiles: a still picture. No data, no taps, nothing counted.
+// Arc tiles, in glass: a still picture. No data, no taps, nothing counted. Every color is a light and dark pair, so iOS swaps them with the device.
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
-const GROUND = "#121214", C = { o: "#F2692E", p: "#FEC394", c: "#F7EFE4", b: "#5B7CFA" };   // orange, peach, cream, blue
+const P = (light, dark) => ({ light, dark });
+// The ground is the container background: on a Clear Home Screen iOS takes it away and puts its own Liquid Glass there.
+const GROUND = { mesh: [P("#E6ECFB", "#0A0D1A"), P("#F7EDEB", "#17131C"), P("#DCE6FC", "#0C1836"), P("#F9E6DA", "#1F1414"), P("#E9E9F7", "#10121F"), P("#D5E3FB", "#0E1D45")] };
+const C = { o: P("#F05A1E", "#FF7430"), p: P("#FFA869", "#FFD2A8"), c: P("#27304F", "#FFFFFF"), b: P("#3D63F2", "#6A93FF") };   // orange, peach, navy that turns to cream in the dark, blue
 const GAP = 5;
 
-// Shapes in a 0...1 square. The turn of a shape is a whole number of quarter turns.
+// Shapes in a 0...1 square, in cubic curves. K makes a quarter circle.
+const K = 0.5523, h = 0.5, j = h * K;
+const halfDisc = y => [["M", 0, y], ["C", 0, y - j, h - j, y - h, h, y - h], ["C", h + j, y - h, 1, y - j, 1, y], ["Z"]];
+const band = (r, s) => [["M", r, 0], ["C", r, r * K, r * K, r, 0, r], ["L", 0, s], ["C", s * K, s, s, s * K, s, 0], ["Z"]];
 const SHAPES = {
-  quarter: [["M", 0, 0], ["L", 1, 0], ["A", 0, 0, 1, 0, 90], ["Z"]],
-  half: [["M", 0, 0.5], ["A", 0.5, 0.5, 0.5, 180, 360], ["Z"]],
-  halves: [["M", 0, 0.5], ["A", 0.5, 0.5, 0.5, 180, 360], ["Z"], ["M", 0, 1], ["A", 0.5, 1, 0.5, 180, 360], ["Z"]],
-  leaf: [["M", 0, 0], ["L", 0.5, 0], ["A", 0.5, 0.5, 0.5, 270, 360], ["L", 1, 1], ["L", 0.5, 1], ["A", 0.5, 0.5, 0.5, 90, 180], ["Z"]],
-  arch: [["M", 0, 1], ["L", 0, 0.5], ["A", 0.5, 0.5, 0.5, 180, 360], ["L", 1, 1], ["Z"]],
+  quarter: [["M", 0, 0], ["L", 1, 0], ["C", 1, K, K, 1, 0, 1], ["Z"]],
+  half: halfDisc(h),
+  halves: [...halfDisc(h), ...halfDisc(1)],
+  leaf: [["M", 0, 0], ["L", h, 0], ["C", h + j, 0, 1, h - j, 1, h], ["L", 1, 1], ["L", h, 1], ["C", h - j, 1, 0, h + j, 0, h], ["Z"]],
+  arch: [["M", 0, 1], ["L", 0, h], ["C", 0, h - j, h - j, 0, h, 0], ["C", h + j, 0, 1, h - j, 1, h], ["L", 1, 1], ["Z"]],
 };
+// The path turns, not the node, so the light comes from the top left on each tile.
+const turned = (d, turn) => (turn ? turned(d.map(([c, ...v]) => [c, ...v.map((_, i) => (i % 2 ? v[i - 1] : 1 - v[i + 1]))]), turn - 1) : d);
+const EDGE = { linear: ["#FFFFFFF2", "#FFFFFF33", "#FFFFFFA6"], from: "topLeading", to: "bottomTrailing" };
+const body = color => ({ linear: [{ color: C[color], opacity: 0.74 }, { color: C[color], opacity: 0.92 }], from: "topLeading", to: "bottomTrailing" });
+const SHEEN = { linear: ["#FFFFFF59", "#FFFFFF00", "#FFFFFF00"], from: "top", to: "bottom" };
+const glass = (make, color, line) => [make({ fill: body(color) }), make({ fill: SHEEN }), make({ stroke: EDGE, lineWidth: line })];
 const tile = ([kind, turn, color], s) => {
-  const fill = C[color], size = { width: s, height: s };
-  if (kind === "dot") return Circle({ fill, width: s * 0.5, height: s * 0.5, offset: { x: s * 0.25, y: s * 0.25 } });
-  if (kind === "disc") return Circle({ fill, ...size });
-  if (kind === "ring") return Circle({ stroke: fill, lineWidth: s * 0.22, width: s * 0.78, height: s * 0.78, offset: { x: s * 0.11, y: s * 0.11 } });
-  if (kind === "rainbow") { const arc = r => [["M", r, 0], ["A", 0, 0, r, 0, 90]], other = { o: "p", p: "o", c: "b", b: "c" }[color];   // three bands around one corner
-    return ZStack({ ...size, rotation: turn * 90 }, [[0.9, color], [0.56, other], [0.22, color]].map(([r, k]) => Path({ d: arc(r), stroke: C[k], lineWidth: s * 0.2, lineCap: "butt", ...size }))); }
-  return Path({ d: SHAPES[kind], fill, ...size, rotation: turn * 90 });
+  const size = { width: s, height: s }, line = s > 80 ? 1.5 : 1;
+  const round = (d, o) => Circle({ width: d, height: d, offset: { x: (s - d) / 2, y: (s - d) / 2 }, ...o });
+  if (kind === "dot") return glass(o => round(s * 0.5, o), color, line);
+  if (kind === "disc") return glass(o => round(s, o), color, line);
+  if (kind === "ring") return [round(s * 0.78, { stroke: body(color), lineWidth: s * 0.22 }), round(s - 1, { stroke: EDGE, lineWidth: line }), round(s * 0.56, { stroke: EDGE, lineWidth: line })];
+  if (kind === "rainbow") { const other = { o: "p", p: "o", c: "b", b: "c" }[color];   // three bands around one corner
+    return [[1, 0.8, color], [0.66, 0.46, other], [0.32, 0.12, color]].map(([r, q, k]) => glass(o => Path({ d: turned(band(r, q), turn), ...o, ...size }), k, line)); }
+  return glass(o => Path({ d: turned(SHAPES[kind], turn), ...o, ...size }), color, line);
 };
 
 const dice = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -47,7 +60,7 @@ widget = {
   render(ctx) {
     const W = ctx.width, H = ctx.height, w = WALLS[ctx.family] || WALLS.small, cell = Math.min((W - 32 + GAP) / w.cols, (H - 32 + GAP) / w.rows);
     const left = (W - w.cols * cell + GAP) / 2, top = (H - w.rows * cell + GAP) / 2;
-    return ZStack({ align: "topLeading", ...FULL, frameAlign: "topLeading", fullBleed: true, padding: 0, containerBackground: { linear: [GROUND, GROUND] }, tint: C.p, color: "#FFFFFF", label: "A wall of round and arched color tiles" },
+    return ZStack({ align: "topLeading", ...FULL, frameAlign: "topLeading", fullBleed: true, padding: 0, containerBackground: GROUND, tint: C.p, color: P("#1D2233", "#FFFFFF"), label: "A wall of round and arched glass tiles" },
       wall(w).map(([c, r, n, ...piece]) => ZStack({ align: "topLeading", width: n * cell - GAP, height: n * cell - GAP, frameAlign: "topLeading", offset: { x: left + c * cell, y: top + r * cell }, accentable: n > 1 }, tile(piece, n * cell - GAP))));
   },
   extraWide: ctx => widget.render(ctx),

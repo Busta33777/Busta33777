@@ -1,1 +1,20 @@
-{"skill": "b2231ac8.f1637347", "harness": "1.1", "name": "Arc Tiles", "prompt": "An aesthetic widget just for decoration: a wall of geometric arc tiles. Not tracking anything, not counting down to anything, straight design for the Home Screen.", "look": {"level": 3, "style": "Arc tiles", "idea": "A bold geometric wall, nothing to read", "hero": "one large banded arc among small tiles", "archetype": "tiles", "palette": "black ground, orange, peach, cream and one blue, the same in both modes", "type": "no words"}, "hosts": [], "location": false, "settings": [], "connector": null, "updates": []}
+{
+ "skill": "b2231ac8.c639e5de",
+ "harness": "1.1",
+ "name": "Arc Tiles",
+ "prompt": "An aesthetic widget just for decoration: a wall of geometric arc tiles. Not tracking anything, not counting down to anything, straight design for the Home Screen. Change: make it Liquid Glass for iOS 27, and change from light mode to dark mode when the device changes.",
+ "look": {
+  "level": 3,
+  "style": "Arc tiles",
+  "idea": "A bold geometric wall, nothing to read",
+  "hero": "one large banded arc among small tiles",
+  "archetype": "tiles",
+  "palette": "glass tiles in orange, peach, blue and navy on a pale ground; navy turns to cream on near-black in dark mode",
+  "type": "no words"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": []
+}
