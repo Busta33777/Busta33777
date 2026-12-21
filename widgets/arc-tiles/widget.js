@@ -1,9 +1,10 @@
 // Arc tiles, in glass: a still picture. No data, no taps, nothing counted. Every color is a light and dark pair, so iOS swaps them with the device.
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
 const P = (light, dark) => ({ light, dark });
+// The colors come from the wallpaper: storm navy, flame blue, cyan, lightning gold, ember orange.
 // The ground is the container background: on a Clear Home Screen iOS takes it away and puts its own Liquid Glass there.
-const GROUND = { mesh: [P("#E6ECFB", "#0A0D1A"), P("#F7EDEB", "#17131C"), P("#DCE6FC", "#0C1836"), P("#F9E6DA", "#1F1414"), P("#E9E9F7", "#10121F"), P("#D5E3FB", "#0E1D45")] };
-const C = { o: P("#F05A1E", "#FF7430"), p: P("#FFA869", "#FFD2A8"), c: P("#27304F", "#FFFFFF"), b: P("#3D63F2", "#6A93FF") };   // orange, peach, navy that turns to cream in the dark, blue
+const GROUND = { mesh: [P("#D6E7FB", "#020915"), P("#E9F1FB", "#071127"), P("#C9E0FB", "#0A1D45"), P("#EEF2F8", "#040B1A"), P("#FFE6C4", "#3A1D1A"), P("#C4E4F8", "#0F3170")] };
+const C = { o: P("#EE6428", "#FF7A3A"), p: P("#F7B62E", "#FFD964"), c: P("#102D62", "#8FE0FA"), b: P("#2A74E0", "#3B8DFF") };   // ember, gold, navy that turns to cyan in the dark, flame blue
 const GAP = 5;
 
 // Shapes in a 0...1 square, in cubic curves. K makes a quarter circle.

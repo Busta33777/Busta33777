@@ -1,12 +1,13 @@
 // Dune sun, in glass: a still picture. No data, no taps, nothing counted. Every color is a light and dark pair, so iOS swaps them with the device.
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
 const P = (light, dark) => ({ light, dark });
+// The colors come from the wallpaper: storm navy, flame blue, cyan, lightning gold, ember orange.
 // The sky is the container background: on a Clear Home Screen iOS takes it away and puts its own Liquid Glass there.
-const SKY = { mesh: [P("#FFE7A3", "#0B1030"), P("#FFD978", "#141A4A"), P("#FFC27A", "#1B2A6B"), P("#FFD9A8", "#10163F"), P("#FFB58A", "#23307A"), P("#FF9F86", "#1A2360")] };
-const SUN = P("#F0472E", "#F8E9C2"), SUN_LOW = P("#FF9A3D", "#B9C6FF");
-const SAND = [P("#F07A1C", "#7F8CFF"), P("#DE4420", "#5A63E6"), P("#B0222E", "#4344C4"), P("#7A1238", "#2E2D9C"), P("#430A30", "#1B1A6B")];
-const SHADE = { linear: [P("#5A142A52", "#05082E73"), P("#5A142A0A", "#05082E1A")], from: "top", to: "bottom" };
-const RIM = { linear: ["#FFFFFF33", "#FFFFFFF2", "#FFFFFF4D"], from: "leading", to: "trailing" };
+const SKY = { mesh: [P("#CFE4FB", "#020915"), P("#BBD9FA", "#050E22"), P("#E6EEF8", "#0A1B40"), P("#F8EBD8", "#08152F"), P("#BFDCFB", "#123A80"), P("#A9D0FA", "#0D2C66")] };
+const SUN = P("#F26A2E", "#FFE08A"), SUN_LOW = P("#FFC44D", "#F08A3C");
+const SAND = [P("#4FAEF5", "#4FB0FF"), P("#2B7FE0", "#2A78E4"), P("#1B57B8", "#1A50B4"), P("#123B86", "#102D62"), P("#0A2050", "#081838")];
+const SHADE = { linear: [P("#06184252", "#010614A6"), P("#0618420A", "#01061426")], from: "top", to: "bottom" };
+const RIM = { linear: [P("#FFFFFF4D", "#71D8F559"), P("#FFFFFFF2", "#FFE9A8"), P("#FFFFFF66", "#FFB63A8C")], from: "leading", to: "trailing" };   // a crest catches the light like lightning
 const EDGE = { linear: ["#FFFFFFF2", "#FFFFFF33", "#FFFFFFA6"], from: "topLeading", to: "bottomTrailing" };
 
 // A dune: a crest at x, y, a long back to the left (l), a short fall to the right (r), and a ridge that winds down to b.

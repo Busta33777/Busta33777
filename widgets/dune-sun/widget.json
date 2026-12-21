@@ -1,15 +1,15 @@
 {
- "skill": "b2231ac8.9cb77252",
+ "skill": "b2231ac8.3bbcf3e2",
  "harness": "1.1",
  "name": "Dune Sun",
- "prompt": "An aesthetic widget just for decoration: sand dunes under a low sun. Not tracking anything, not counting down to anything, straight design for the Home Screen. Change: make it Liquid Glass for iOS 27, and change from light mode to dark mode when the device changes.",
+ "prompt": "An aesthetic widget just for decoration: sand dunes under a low sun. Not tracking anything, not counting down to anything, straight design for the Home Screen. Change: make it Liquid Glass for iOS 27, and change from light mode to dark mode when the device changes. Change: recolor to match their wallpaper (storm navy, electric blue, lightning gold, ember orange).",
  "look": {
   "level": 3,
   "style": "Dune sun",
   "idea": "A calm desert picture, nothing to read",
   "hero": "one flat sun over layered dunes",
   "archetype": "picture",
-  "palette": "translucent sheets of glass sand with bright crests and a glass sun; amber sky by day, indigo night with a pale moon in dark mode",
+  "palette": "from the wallpaper: flame-blue glass dunes; pale blue sky with an ember sun by day, storm navy with a gold sun and lightning-gold crests in dark mode",
   "type": "no words"
  },
  "hosts": [],

@@ -1,15 +1,16 @@
 // Pressed stems, under glass: a still picture. No data, no taps, nothing counted. Every color is a light and dark pair, so iOS swaps them with the device.
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
 const P = (light, dark) => ({ light, dark });
+// The colors come from the wallpaper: storm navy, flame blue, cyan, lightning gold, ember orange.
 // The soft colors are the container background: on a Clear Home Screen iOS takes them away and puts its own Liquid Glass there.
-const CARD = { mesh: [P("#B9E8D2", "#05201B"), P("#E3F5D9", "#0A3029"), P("#B5E0EE", "#07283A"), P("#DDF3C4", "#0A2A22"), P("#97DCC0", "#0F4A3C"), P("#BFE3F7", "#0A2440")] };
-const INK = P("#17352B", "#E6F5EE");
+const CARD = { mesh: [P("#BFDDFA", "#020915"), P("#DCEBFB", "#07142E"), P("#A9D3F9", "#0B2250"), P("#E8EEF6", "#050D1F"), P("#FFD9A0", "#5A2A1C"), P("#A5DDF6", "#123A80")] };
+const INK = P("#A8660A", "#FFC84A");
 const EDGE = { linear: ["#FFFFFFF2", "#FFFFFF40", "#FFFFFFB3"], from: "topLeading", to: "bottomTrailing" };
-const LEAF = P("#0E7A52", "#66E3AC");
+const LEAF = P("#1F68D2", "#4FB4FF");
 const DEEP = { linear: [{ color: LEAF, opacity: 0.95 }, { color: LEAF, opacity: 0.72 }], from: "top", to: "bottom" }, PALE = { linear: [{ color: LEAF, opacity: 0.55 }, { color: LEAF, opacity: 0.3 }], from: "top", to: "bottom" };   // the two halves of a leaf
 // The slab of glass that the stems lie in: a clear body, light from above, a bright edge.
 const slab = (W, H, m = 10) => { const size = { width: W - 2 * m, height: H - 2 * m, offset: { x: m, y: m } };
-  return [RoundedRectangle({ radius: 22, fill: { linear: [P("#FFFFFFB3", "#A9FFE038"), P("#FFFFFF59", "#A9FFE00F"), P("#FFFFFF80", "#9FD8FF29")], from: "topLeading", to: "bottomTrailing" }, ...size }), RoundedRectangle({ radius: 22, stroke: EDGE, lineWidth: 1.5, ...size })]; };
+  return [RoundedRectangle({ radius: 22, fill: { linear: [P("#FFFFFFB3", "#8CC8FF33"), P("#FFFFFF59", "#8CC8FF0F"), P("#FFFFFF80", "#FFC98A24")], from: "topLeading", to: "bottomTrailing" }, ...size }), RoundedRectangle({ radius: 22, stroke: EDGE, lineWidth: 1.5, ...size })]; };
 
 // A stem runs from (x0, y0) to (x1, y1), in points, and bends sideways by `bend`.
 const at = (s, t) => { const dx = s.x1 - s.x0, dy = s.y1 - s.y0, k = 4 * t * (1 - t) * s.bend, n = Math.hypot(dx, dy);
@@ -44,7 +45,7 @@ widget = {
   initialState: {},
   render(ctx) {
     const W = ctx.width, H = ctx.height, sheet = (SHEETS[ctx.family] || SHEETS.small)(W, H);
-    return ZStack({ align: "topLeading", ...FULL, frameAlign: "topLeading", fullBleed: true, padding: 0, containerBackground: CARD, tint: LEAF, color: INK, label: "Green stems pressed in glass" },
+    return ZStack({ align: "topLeading", ...FULL, frameAlign: "topLeading", fullBleed: true, padding: 0, containerBackground: CARD, tint: LEAF, color: INK, label: "Blue leaves on gold stems, pressed in glass" },
       slab(W, H), sheet.map(s => stem(s, W, H)));
   },
   extraWide: ctx => widget.render(ctx),
